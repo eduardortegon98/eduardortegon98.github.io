@@ -1,15 +1,11 @@
 import { Localized } from "../i18n/Language";
-import { Link } from "react-router-dom";
-import { useLanguage } from "../i18n/Language";
-import { products } from "../Marketing/content.mjs";
 import { Suspense, lazy, useEffect, useState } from "react";
 import Header from "../Header/Header";
-import Hero from "../Hero/Hero";
-import Products from "../Products/Products";
+import BentoShowcase from "./BentoShowcase";
 import Stack from "../Stack/Stack";
 import Projects from "../Projects/Projects";
 import Footer from "../Footer/Footer";
-import { ServiceOffers, Founder } from "../Marketing/MarketingPage";
+import { Founder } from "../Marketing/MarketingPage";
 import useInViewOnce from "../hooks/useInViewOnce";
 import "./Premium.css";
 const Walkie=lazy(()=>import("../Walkie/Walkie.jsx"));
@@ -27,13 +23,10 @@ function DeferredChat(){
   return ready?<Suspense fallback={null}><Walkie/></Suspense>:null;
 }
 export default function Home(){
-  const {language}=useLanguage();
-  return <Localized as="div" className="premium-site">
+  return <Localized as="div" className="premium-site bento-home">
     <Header/>
     <main>
-      <Hero/>
-      <ServiceOffers/>
-      <section id="products"><Products/><nav aria-label={language==="en"?"Product information":"Información de productos"} className="sto-product-links">{products.map(p=><Link className="editorial-link" to={p.path} key={p.key}>{language==="en"?p.en:p.es}</Link>)}</nav></section>
+      <BentoShowcase/>
       <Stack/>
       <Projects/>
       <Founder/>
