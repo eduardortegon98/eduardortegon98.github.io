@@ -26,7 +26,7 @@ export function ServiceOffers() {
 export function Founder() {
   const {language}=useLanguage();const en=language==="en";
   return <section className="editorial-section sto-founder" id="equipo"><div className="editorial-container sto-founder-grid">
-    <div><h2>{en?"Who is behind Ortegón?":"¿Quién está detrás de Ortegón?"}</h2><p className="sto-founder-name">Eduard Felipe Ortegón Correa</p><p>{en?"Electronic engineer and software developer. I combine frontend engineering, artificial intelligence and technical documentation to build solutions aligned with business needs.":"Ingeniero electrónico y desarrollador de software. Combino ingeniería frontend, inteligencia artificial y documentación técnica para construir soluciones alineadas con las necesidades de cada negocio."}</p></div>
+    <div><h2>{en?"Who is behind Ortegón?":"¿Quién está detrás de Ortegón?"}</h2><p className="sto-founder-name">Eduard Felipe Ortegón Correa</p><p>{en?"Electronic engineer and software developer specializing in artificial intelligence.":"Ingeniero electrónico y desarrollador de software especializado en inteligencia artificial."}</p></div>
     <div><h3>{en?"Let's talk about your project":"Hablemos de tu proyecto"}</h3><a className="editorial-link" href="https://www.linkedin.com/in/eduardortegon/" target="_blank" rel="noopener noreferrer">LinkedIn<ArrowUpRight size={17}/></a><a className="editorial-link" href={"mailto:"+EMAIL}>{EMAIL}<ArrowUpRight size={17}/></a><a className="editorial-link" href={WHATSAPP}>{en?"Contact via WhatsApp":"Contactar por WhatsApp"}<ArrowUpRight size={17}/></a></div>
   </div></section>
 }

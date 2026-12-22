@@ -2,8 +2,6 @@ import { Localized } from "../i18n/Language";
 import { Suspense, lazy, useEffect, useState } from "react";
 import Header from "../Header/Header";
 import BentoShowcase from "./BentoShowcase";
-import Stack from "../Stack/Stack";
-import Projects from "../Projects/Projects";
 import Footer from "../Footer/Footer";
 import { Founder } from "../Marketing/MarketingPage";
 import useInViewOnce from "../hooks/useInViewOnce";
@@ -27,8 +25,6 @@ export default function Home(){
     <Header/>
     <main>
       <BentoShowcase/>
-      <Stack/>
-      <Projects/>
       <Founder/>
       <DeferredFeedback/>
     </main>
