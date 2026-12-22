@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUpRight, Bot, Code2, Globe2, Layers3, MessageCircle, MonitorSmartphone, Pause, Play, Workflow, Zap } from "lucide-react";
 import { useLanguage } from "../i18n/Language";
@@ -16,7 +16,17 @@ function spotlight(event) {
 }
 
 function Card({ className = "", children, ...props }) {
-  return <article className={`neo-card ${className}`} onPointerMove={spotlight} {...props}>{children}</article>;
+  const ref = useRef(null);
+  useEffect(() => {
+    const card = ref.current;
+    if (!card || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      card.toggleAttribute("data-in-view", entry.isIntersecting);
+    }, { threshold: 0.18 });
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+  return <article ref={ref} className={`neo-card ${className}`} onPointerMove={spotlight} {...props}>{children}</article>;
 }
 
 // Decorative examples of the capabilities, not live dashboards or fabricated client metrics.
@@ -55,10 +65,27 @@ export default function BentoShowcase() {
   const en = language === "en";
   const t = (es, english) => en ? english : es;
   const [paused, setPaused] = useState(false);
+  const [motionReady, setMotionReady] = useState(false);
+  useEffect(() => {
+    // Start ambient animations after first interaction on small screens.
+    // On desktop, allow first paint to complete before activating the scene.
+    const start = () => setMotionReady(true);
+    const desktop = window.matchMedia("(min-width: 701px) and (pointer: fine)").matches;
+    const timeout = desktop ? window.setTimeout(start, 1200) : undefined;
+    window.addEventListener("scroll", start, { passive: true, once: true });
+    window.addEventListener("pointerdown", start, { passive: true, once: true });
+    window.addEventListener("keydown", start, { once: true });
+    return () => {
+      if (timeout !== undefined) window.clearTimeout(timeout);
+      window.removeEventListener("scroll", start);
+      window.removeEventListener("pointerdown", start);
+      window.removeEventListener("keydown", start);
+    };
+  }, []);
   const serviceIcons = [Globe2, Workflow, Layers3];
   const visuals = [BrowserVisual, WorkflowVisual, AgencyVisual];
 
-  return <div className={`neo-showcase ${paused ? "neo-paused" : ""}`}>
+  return <div className={`neo-showcase ${paused ? "neo-paused" : ""} ${motionReady ? "neo-motion-ready" : ""}`}>
     <div className="neo-shell">
       <section className="neo-hero" aria-labelledby="hero-title">
         <div className="neo-hero-grid">
