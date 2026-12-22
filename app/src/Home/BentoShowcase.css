@@ -33,14 +33,14 @@
 .neo-primary:hover{background:#e0ffa9;transform:translateY(-2px)}
 .neo-secondary{color:#e3f8eb;padding:12px 0}
 .neo-secondary:hover{color:var(--neo-lime)}
-.neo-intro-grid,.neo-mascot-grid{position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(#8bedb00b 1px,transparent 1px),linear-gradient(90deg,#8bedb00b 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(135deg,transparent 40%,#000 100%)}
+.neo-intro-grid,.neo-mascot-grid{position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(#8bedb00b 1px,transparent 1px),linear-gradient(90deg,#8bedb00b 1px,transparent 1px);background-size:36px 36px;opacity:.68}
 .neo-mascot-card{min-height:407px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 55% 45%,#285e39 0,#11291d 43%,#0c1712 76%)}
-.neo-mascot-grid{mask-image:linear-gradient(0deg,#000 0,transparent 94%)}
+.neo-mascot-grid{opacity:.52}
 .neo-orbit{position:absolute;z-index:-1;pointer-events:none;width:73%;aspect-ratio:1;left:50%;top:48%;border:1px solid #a4ff7f38;border-radius:50%;transform:translate(-50%,-50%)}
-.neo-orbit-a{box-shadow:inset 0 0 30px #82f98612,0 0 25px #82f98613;border-style:dashed;animation:neo-orbit 28s linear infinite}
+.neo-orbit-a{border-style:dashed;animation:neo-orbit 28s linear infinite}
 .neo-orbit-b{width:57%;border-color:#b3fb7450}
 .neo-mascot-pool{position:absolute;bottom:11%;width:58%;height:11%;border-radius:50%;background:#97fa8c18;box-shadow:0 0 50px #97fa8c2a;transform:rotateX(62deg)}
-.neo-mascot{position:absolute;top:50%;left:50%;width:min(90%,460px);height:auto;transform:translate(-50%,-51%);filter:drop-shadow(0 18px 28px #0007);animation:neo-float 6s ease-in-out infinite}
+.neo-mascot{position:absolute;top:50%;left:50%;width:min(90%,460px);height:auto;transform:translate(-50%,-51%);animation:neo-float 6s ease-in-out infinite}
 .neo-orbit-icon{position:absolute;display:grid;place-items:center;width:54px;height:54px;border-radius:15px;border:1px solid #61916b;background:#173528;color:var(--neo-mint);box-shadow:0 0 25px #5ef8ad20;animation:neo-hover 5s ease-in-out infinite}
 .neo-orbit-code{top:20%;left:10%;transform:rotate(-8deg)}
 .neo-orbit-bot{right:10%;top:32%;color:var(--neo-lime);animation-delay:-2.5s;transform:rotate(8deg)}
@@ -161,3 +161,20 @@
   .neo-showcase .neo-service:hover .neo-agency-mid{transform:translateX(70px) rotate(13deg)}
   .neo-showcase .neo-service:hover .neo-agency-front{transform:translateY(-8px)}
 }
+
+/* Animate only visible cards and keep the animated surfaces compositor-friendly.
+   Off-screen decorative work must never compete with first paint. */
+.neo-card:not([data-in-view]) .neo-mascot,
+.neo-card:not([data-in-view]) .neo-orbit-a,
+.neo-card:not([data-in-view]) .neo-orbit-icon,
+.neo-card:not([data-in-view]) .neo-flow-packet{animation-play-state:paused}
+.neo-mascot-card[data-in-view] .neo-mascot,
+.neo-mascot-card[data-in-view] .neo-orbit-a,
+.neo-mascot-card[data-in-view] .neo-orbit-icon,
+.neo-service[data-in-view] .neo-flow-packet{will-change:transform}
+
+.neo-showcase:not(.neo-motion-ready) .neo-mascot,
+.neo-showcase:not(.neo-motion-ready) .neo-orbit-a,
+.neo-showcase:not(.neo-motion-ready) .neo-orbit-icon,
+.neo-showcase:not(.neo-motion-ready) .neo-flow-packet{animation:none}
+.neo-showcase:not(.neo-motion-ready) .neo-card *{will-change:auto}
