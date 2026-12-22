@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Localized, LanguageSwitch, useLanguage } from "../i18n/Language";
-import Logo from "../../public/Soluciones_Tecnologicas_Ortegon.png";
+const Logo="/sto-logo.webp";
 import "./Header.css";
-const navItems = [{ label: "Login", href: "/login" }, { label: "Contacto", href: "/contacto" }];
+const navItems = [{ label: "Servicios", href: "/#servicios" }, { label: "Contacto", href: "/contacto" }, { label: "Login", href: "/login" }];
 export default function Header() {
   const { pathname } = useLocation();
   const { language } = useLanguage();
@@ -32,7 +32,7 @@ export default function Header() {
   return <Localized as="header" ref={header} className={`site-header ${scrolled ? "is-scrolled" : ""} ${shown ? "" : "is-hidden"}`} inert={!shown ? true : undefined} onFocusCapture={() => setVisible(true)}>
     <Localized as="div" className="site-header-bar">
       <Localized as={Link} to="/" className="site-brand" aria-label="Soluciones Tecnológicas Ortegón">
-        <Localized as="span" className="site-brand-mark"><Localized as="img" src={Logo} loading="lazy" decoding="async" width="1536" height="1024" alt="" /></Localized>
+        <Localized as="span" className="site-brand-mark"><Localized as="img" src={Logo} loading="eager" decoding="async" width="256" height="171" alt="" /></Localized>
         <Localized as="span" className="site-brand-copy"><Localized as="span">Soluciones Tecnológicas</Localized><Localized as="strong">Ortegón<Localized as="i" aria-hidden="true">.</Localized></Localized></Localized>
       </Localized>
       <Localized as="div" className="site-header-actions"><Localized as="nav" className="site-desktop-nav" aria-label={language === "en" ? "Main navigation" : "Navegación principal"}>{navItems.map(item => <Localized as={Link} key={item.href} to={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Localized>)}<Localized as={Link} className="site-quote" to="/cotizar" aria-current={pathname === "/cotizar" ? "page" : undefined}>Cotizar<ArrowUpRight size={16} /></Localized></Localized><LanguageSwitch /><Localized as="button" className="site-menu-toggle" type="button" aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open} aria-controls="site-mobile-navigation" onClick={() => { setOpen(value => !value); setVisible(true); }}>{open ? <X size={21} /> : <Menu size={21} />}</Localized></Localized>

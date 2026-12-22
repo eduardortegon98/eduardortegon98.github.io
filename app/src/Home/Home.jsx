@@ -1,69 +1,45 @@
 import { Localized } from "../i18n/Language";
-// src/Home/Home.jsx
-
-import { Suspense, lazy, memo } from "react";
-import "./Premium.css";
+import { Link } from "react-router-dom";
+import { useLanguage } from "../i18n/Language";
+import { products } from "../Marketing/content.mjs";
+import { Suspense, lazy, useEffect, useState } from "react";
+import Header from "../Header/Header";
+import Hero from "../Hero/Hero";
+import Products from "../Products/Products";
+import Stack from "../Stack/Stack";
+import Projects from "../Projects/Projects";
+import Footer from "../Footer/Footer";
+import { ServiceOffers, Founder } from "../Marketing/MarketingPage";
 import useInViewOnce from "../hooks/useInViewOnce";
+import "./Premium.css";
+const Walkie=lazy(()=>import("../Walkie/Walkie.jsx"));
+const Feedback=lazy(()=>import("../FeedBack/FeedBack.jsx"));
 
-const Header = lazy(() => import("../Header/Header.jsx"));
-const Hero = lazy(() => import("../Hero/Hero.jsx"));
-const Products = lazy(() => import("../Products/Products.jsx"));
-const Stack = lazy(() => import("../Stack/Stack.jsx"));
-const Projects = lazy(() => import("../Projects/Projects.jsx"));
-const Footer = lazy(() => import("../Footer/Footer.jsx"));
-const Walkie = lazy(() => import("../Walkie/Walkie.jsx"));
-const FeedBack = lazy(() => import("../FeedBack/FeedBack.jsx"));
-const Quotes = lazy(() => import("../Quote/Quotes.jsx"));
-
-const DeferredSection = memo(function DeferredSection({
-  children,
-  minHeight = 400,
-  rootMargin = "250px 0px",
-  id,
-}) {
-  const { ref, inView } = useInViewOnce({ rootMargin });
-
-  return (
-    <Localized as="section" id={id} ref={ref} style={{ minHeight }}>
-      {inView ? <Suspense fallback={null}>{children}</Suspense> : null}
-    </Localized>
-  );
-});
-
-function Home() {
-  return (
-    <Localized as="div" className="premium-site">
-      <Suspense fallback={null}>
-        <Header />
-        <Hero />
-      </Suspense>
-
-      <DeferredSection id="products" minHeight={720} rootMargin="300px 0px">
-        <Products />
-      </DeferredSection>
-
-      <DeferredSection minHeight={720} rootMargin="300px 0px">
-        <Stack />
-      </DeferredSection>
-
-      <DeferredSection minHeight={720} rootMargin="300px 0px">
-        <Projects />
-      </DeferredSection>
-
-      <DeferredSection minHeight={520} rootMargin="220px 0px">
-        <FeedBack />
-      </DeferredSection>
-
-      {/* <DeferredSection minHeight={520} rootMargin="220px 0px">
-        <Quotes />
-      </DeferredSection> */}
-
-      <Suspense fallback={null}>
-        <Footer />
-        <Walkie />
-      </Suspense>
-    </Localized>
-  );
+function DeferredFeedback(){
+  const {ref,inView}=useInViewOnce({rootMargin:"250px 0px"});
+  return <div ref={ref} className="feedback-slot" aria-live="polite">
+    {inView&&<Suspense fallback={null}><Feedback/></Suspense>}
+  </div>;
 }
-
-export default Home;
+function DeferredChat(){
+  const [ready,setReady]=useState(false);
+  useEffect(()=>{const id=setTimeout(()=>setReady(true),1800);return()=>clearTimeout(id)},[]);
+  return ready?<Suspense fallback={null}><Walkie/></Suspense>:null;
+}
+export default function Home(){
+  const {language}=useLanguage();
+  return <Localized as="div" className="premium-site">
+    <Header/>
+    <main>
+      <Hero/>
+      <ServiceOffers/>
+      <section id="products"><Products/><nav aria-label={language==="en"?"Product information":"Información de productos"} className="sto-product-links">{products.map(p=><Link className="editorial-link" to={p.path} key={p.key}>{language==="en"?p.en:p.es}</Link>)}</nav></section>
+      <Stack/>
+      <Projects/>
+      <Founder/>
+      <DeferredFeedback/>
+    </main>
+    <Footer/>
+    <DeferredChat/>
+  </Localized>;
+}

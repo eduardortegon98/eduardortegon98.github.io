@@ -1,8 +1,13 @@
 import { Localized } from "../i18n/Language";
 import FeedbackList from "./FeedbackList";
+import { useEffect, useState } from "react";
+import { requireSupabase } from "../lib/supabase";
 import FeedbackForm from "./FeedbackForm";
 
 const FeedBack = () => {
+  const [items,setItems]=useState(null);
+  useEffect(()=>{let cancelled=false;async function load(){try{const {data,error}=await requireSupabase().rpc("list_approved_feedback");if(error) throw error;if(!cancelled)setItems(data||[])}catch(error){console.warn("Feedback unavailable",error?.code||"unconfigured");}}load();return()=>{cancelled=true}},[]);
+  if (items === null) return null;
   return (
     <Localized as="section"
       className="
@@ -31,7 +36,7 @@ const FeedBack = () => {
               md:text-5xl
             "
           >
-            Lo que opinan nuestros clientes
+            Comparte tu experiencia
           </Localized>
 
           <Localized as="p"
@@ -50,11 +55,11 @@ const FeedBack = () => {
         <Localized as="div"
           className="
             grid grid-cols-1 gap-10
-            items-stretch
+            items-start
             lg:grid-cols-2
           "
         >
-          <FeedbackList />
+          {items.length>0&&<FeedbackList items={items}/>}
           <FeedbackForm />
         </Localized>
       </Localized>

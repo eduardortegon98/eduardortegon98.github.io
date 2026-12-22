@@ -1,20 +1,10 @@
 import { Localized, useLanguage } from "../i18n/Language";
-import React from "react";
+import { EMAIL } from "../Marketing/content.mjs";
 import { ArrowUp } from "lucide-react";
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { FaLinkedinIn } from "react-icons/fa";
 import { animate } from "framer-motion";
 
 const socials = [
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/solucionestecnologicasortegon",
-    Icon: FaFacebookF,
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/daniedu150/",
-    Icon: FaInstagram,
-  },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/eduardortegon/",
@@ -52,6 +42,7 @@ const Footer = () => {
               <Localized as="span" className="text-[var(--color-text-muted)]">Ortegón</Localized>
             </Localized>
             <Localized as="p" className="mt-1 text-sm text-[var(--color-text-muted)]">© {year}</Localized>
+            <a href={"mailto:"+EMAIL} className="text-sm underline">{EMAIL}</a>
           </Localized>
 
           {/* Neon pill */}

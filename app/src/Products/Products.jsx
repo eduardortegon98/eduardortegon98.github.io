@@ -120,7 +120,7 @@ const Products = () => {
         </Localized>
 
         {/* Layout principal */}
-        <AnimatePresence mode="wait" custom={direction}>
+        <AnimatePresence initial={false} mode="wait" custom={direction}>
           <Localized as={motion.div}
             key={activeIndex}
             custom={direction}
@@ -152,6 +152,7 @@ const Products = () => {
               <ProductDisplay
                 image={activeProduct.image}
                 altText={activeProduct.title}
+                width={activeProduct.width} height={activeProduct.height}
               />
             </Localized>
           </Localized>

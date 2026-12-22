@@ -1,0 +1,17 @@
+.sto-services{background:var(--color-bg-secondary)}
+.sto-service-icon{color:var(--color-accent);margin-bottom:24px}
+.sto-service-price{display:block;color:var(--color-accent);margin-top:auto;margin-bottom:16px;font-size:16px}
+.sto-founder{background:var(--color-bg-secondary)}
+.sto-founder-grid,.sto-detail-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+.sto-founder-grid h2,.sto-detail-grid h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.045em;line-height:1.12;margin:12px 0 22px;color:var(--color-text)}
+.sto-founder-grid h3,.sto-detail-grid h2{font-size:22px;line-height:1.3;margin:0 0 18px;font-weight:650}
+.sto-founder-grid p,.sto-detail-grid p{line-height:1.8;color:var(--color-text-muted);margin-bottom:20px}
+.sto-founder-name{font-weight:700;color:var(--color-text)!important}
+.sto-founder-grid .editorial-link{display:flex;overflow-wrap:anywhere;margin-bottom:15px}
+.sto-detail-grid{padding:48px 0}
+.sto-detail-grid ul{display:grid;gap:14px;margin:0 0 24px;padding:0;list-style:none}
+.sto-detail-grid li{display:flex;gap:12px;align-items:center;color:var(--color-text)}
+.sto-detail-grid li svg{flex-shrink:0;color:var(--color-accent)}
+.sto-detail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.sto-marketing-page .sto-services{padding:48px 0;background:transparent}
+@media(max-width:760px){.sto-founder-grid,.sto-detail-grid{grid-template-columns:1fr;gap:24px}.sto-detail-grid{padding:24px 0}}

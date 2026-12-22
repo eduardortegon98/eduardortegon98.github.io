@@ -2,7 +2,11 @@ import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { portalModules } from "./Portal/modules.jsx";
 import ModuleRoute from "./Portal/ModuleRoute.jsx";
-import PortalLoading from "./Portal/PortalLoading";
+import Home from "./Home/Home";
+import MarketingPage, { NotFound } from "./Marketing/MarketingPage";
+import { marketingPages } from "./Marketing/content.mjs";
+import PageSeo from "./Marketing/PageSeo";
+const PortalLoading = lazy(() => import("./Portal/PortalLoading"));
 import { useTheme } from "./context/ThemeContext.jsx";
 
 const PortalLayout = lazy(() => import("./Portal/PortalLayout.jsx"));
@@ -12,10 +16,9 @@ const AnalyticsDashboard = lazy(() => import("./Analytics/AnalyticsDashboard.jsx
 const FinanceDashboard = lazy(() => import("./Finance/FinanceDashboard.jsx"));
 const CommercialPortal = lazy(() => import("./CRM/CommercialPortal.jsx"));
 const Assignments = lazy(() => import("./Portal/Assignments.jsx"));
-const Home = lazy(() => import("./Home/Home.jsx"));
 const Login = lazy(() => import("./Login/Login.jsx"));
-const Contacto = lazy(() => import("./Contacto/Contacto.jsx"));
-const Cotizar = lazy(() => import("./Cotizar/Cotizar.jsx"));
+import Contacto from "./Contacto/Contacto.jsx";
+import Cotizar from "./Cotizar/Cotizar.jsx";
 
 function App() {
   const { theme } = useTheme();
@@ -25,7 +28,9 @@ function App() {
   }, [theme]);
 
   return (
-    <Suspense fallback={<PortalLoading/>}>
+    <>
+    <PageSeo/>
+    <Suspense fallback={<Suspense fallback={<div role="status" aria-label="Cargando" />}><PortalLoading/></Suspense>}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/panel" element={<PortalLayout />}>
@@ -41,8 +46,11 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/cotizar" element={<Cotizar />} />
+        {marketingPages.map(page=><Route key={page.path} path={page.path} element={<MarketingPage/>}/>)}
+        <Route path="*" element={<NotFound/>}/>
       </Routes>
     </Suspense>
+    </>
   );
 }
 

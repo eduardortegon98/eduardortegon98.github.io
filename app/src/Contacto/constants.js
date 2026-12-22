@@ -1,7 +1,7 @@
 // constants.js
 
 // Datos de configuración globales
-export const PHONE = "573001234567"; 
+export const PHONE = "573337255586"; 
 
 // Listas estáticas para llenar los selects o grids
 export const SERVICE_OPTIONS = [

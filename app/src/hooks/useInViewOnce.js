@@ -14,6 +14,7 @@ export default function useInViewOnce(options = {}) {
     const node = ref.current;
     if (!node || inView) return;
 
+    if (typeof IntersectionObserver === "undefined") { setInView(true); return; }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
