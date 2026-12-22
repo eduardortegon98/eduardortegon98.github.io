@@ -1,62 +1,58 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowUpRight, Bot, Code2, Globe2, Layers3, MessageCircle, MonitorSmartphone, Pause, Play, Workflow, Zap } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Pause, Play, Sparkles, MousePointer2, Code2, Send, Layers3 } from "lucide-react";
 import { useLanguage } from "../i18n/Language";
-import { products, services, quoteHref } from "../Marketing/content.mjs";
-import { PRODUCTS } from "../Products/constants";
+import { products, services } from "../Marketing/content.mjs";
 import robot from "../assets/ortegon-robot-hero.webp";
+import heroArt from "../assets/glass-hero.webp";
+import aiArt from "../assets/glass-ai.webp";
+import websiteArt from "../assets/glass-development.webp";
+import crmArt from "../assets/glass-crm.webp";
+import workflowArt from "../assets/glass-automation.webp";
+import ortwebArt from "../assets/glass-ortweb.webp";
 import "./BentoShowcase.css";
 
-function spotlight(event) {
+function pointerGlow(event) {
   if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const card = event.currentTarget;
-  const rect = card.getBoundingClientRect();
-  card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-  card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  const element = event.currentTarget;
+  const rect = element.getBoundingClientRect();
+  element.style.setProperty("--glow-x", `${event.clientX - rect.left}px`);
+  element.style.setProperty("--glow-y", `${event.clientY - rect.top}px`);
 }
 
-function Card({ className = "", children, ...props }) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const card = ref.current;
-    if (!card || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      card.toggleAttribute("data-in-view", entry.isIntersecting);
-    }, { threshold: 0.18 });
-    observer.observe(card);
-    return () => observer.disconnect();
-  }, []);
-  return <article ref={ref} className={`neo-card ${className}`} onPointerMove={spotlight} {...props}>{children}</article>;
-}
-
-// Decorative examples of the capabilities, not live dashboards or fabricated client metrics.
-function BrowserVisual() {
-  return <div className="neo-web-art" aria-hidden="true">
-    <div className="neo-browser">
-      <div className="neo-browser-chrome"><i/><i/><i/><span/></div>
-      <div className="neo-browser-inner"><div className="neo-browser-copy"><span/><strong/><strong/><i/><b/></div><div className="neo-browser-shape"><div/><div/><div/></div></div>
-      <div className="neo-browser-foot"><span/><span/><span/></div>
-    </div>
-    <div className="neo-phone"><div className="neo-phone-camera"/><div className="neo-phone-visual"/><i/><i/><b/></div>
-    <div className="neo-web-chip"><MonitorSmartphone size={18}/><span>Responsive</span></div>
+function Scene({ src, className = "", eager = false, priority = false }) {
+  return <div className={`glass-scene ${className}`} aria-hidden="true">
+    <img src={src} alt="" width="768" height="512" loading={eager ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async"/>
   </div>;
 }
 
-function WorkflowVisual() {
-  return <div className="neo-flow-art" aria-hidden="true">
-    <div className="neo-flow-rail neo-flow-rail-a"/><div className="neo-flow-rail neo-flow-rail-b"/>
-    <div className="neo-flow-node neo-flow-a"><MessageCircle size={23}/></div>
-    <div className="neo-flow-node neo-flow-b"><Bot size={33}/></div>
-    <div className="neo-flow-node neo-flow-c"><Zap size={23}/></div>
-    <i className="neo-flow-packet neo-packet-a"/><i className="neo-flow-packet neo-packet-b"/>
+function Tile({ area, title, summary, to, id, dark = false, children, foot, className = "" }) {
+  return <article id={id} className={`glass-tile glass-${area} ${dark ? "glass-dark" : ""} ${className}`} data-motion-card onPointerMove={pointerGlow}>
+    {children}
+    <Link to={to} className="glass-tile-link" aria-label={title}>
+      <div className="glass-tile-copy">
+        <h2>{title}</h2>
+        {summary && <p>{summary}</p>}
+      </div>
+      <span className="glass-tile-arrow" aria-hidden="true"><ArrowUpRight size={19}/></span>
+      {foot && <span className="glass-price">{foot}</span>}
+    </Link>
+  </article>;
+}
+
+function AiVisual() {
+  return <div className="glass-ai-console" aria-hidden="true">
+    <div className="glass-console-row"><span className="glass-console-spark"><Sparkles size={17}/></span><span className="glass-console-lines"><i/><i/></span><span className="glass-console-dots">···</span></div>
+    <div className="glass-wave-row"><span className="glass-console-spark"><Code2 size={16}/></span><div className="glass-wave">{[6,10,17,8,13,21,8,15,19,8,11,5].map((h,i)=><i key={i} style={{height:h,animationDelay:`${i*-0.115}s`}}/>)}</div></div>
   </div>;
 }
 
-function AgencyVisual() {
-  return <div className="neo-agency-art" aria-hidden="true">
-    <div className="neo-agency-layer neo-agency-back"><Layers3 size={46}/></div>
-    <div className="neo-agency-layer neo-agency-mid"><Globe2 size={44}/></div>
-    <div className="neo-agency-layer neo-agency-front"><Code2 size={50}/></div>
+function DeskVisual() {
+  return <div className="glass-desk-art" aria-hidden="true">
+    <div className="glass-desk-floor"/>
+    <div className="glass-desk-robot"><img src={robot} width="1000" height="1000" alt="" loading="lazy" decoding="async"/></div>
+    <div className="glass-bubble glass-bubble-one"><i/><i/><i/></div>
+    <div className="glass-bubble glass-bubble-two"><span/><span/><Send size={13}/></div>
   </div>;
 }
 
@@ -64,80 +60,90 @@ export default function BentoShowcase() {
   const { language } = useLanguage();
   const en = language === "en";
   const t = (es, english) => en ? english : es;
+  const root = useRef(null);
   const [paused, setPaused] = useState(false);
   const [motionReady, setMotionReady] = useState(false);
   useEffect(() => {
-    // Start ambient animations after first interaction on small screens.
-    // On desktop, allow first paint to complete before activating the scene.
+    const element = root.current;
+    if (!element) return;
+    let observer;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.target.toggleAttribute("data-in-view", entry.isIntersecting));
+      }, { threshold: 0.15 });
+      element.querySelectorAll("[data-motion-card]").forEach(card=>observer.observe(card));
+    }
     const start = () => setMotionReady(true);
     const desktop = window.matchMedia("(min-width: 701px) and (pointer: fine)").matches;
-    const timeout = desktop ? window.setTimeout(start, 1200) : undefined;
-    window.addEventListener("scroll", start, { passive: true, once: true });
-    window.addEventListener("pointerdown", start, { passive: true, once: true });
-    window.addEventListener("keydown", start, { once: true });
+    const timeout = desktop ? window.setTimeout(start, 1500) : undefined;
+    window.addEventListener("scroll", start, { passive:true, once:true });
+    window.addEventListener("pointerdown", start, { passive:true, once:true });
+    window.addEventListener("keydown", start, { once:true });
     return () => {
+      observer?.disconnect();
       if (timeout !== undefined) window.clearTimeout(timeout);
       window.removeEventListener("scroll", start);
       window.removeEventListener("pointerdown", start);
       window.removeEventListener("keydown", start);
     };
   }, []);
-  const serviceIcons = [Globe2, Workflow, Layers3];
-  const visuals = [BrowserVisual, WorkflowVisual, AgencyVisual];
+  const [web, automation, agency] = services;
+  const crm = products.find(p=>p.key==="ortcrm");
+  const desk = products.find(p=>p.key==="ortdesk");
+  const site = products.find(p=>p.key==="ortweb");
 
-  return <div className={`neo-showcase ${paused ? "neo-paused" : ""} ${motionReady ? "neo-motion-ready" : ""}`}>
-    <div className="neo-shell">
-      <section className="neo-hero" aria-labelledby="hero-title">
-        <div className="neo-hero-grid">
-          <Card className="neo-intro">
-            <div className="neo-intro-content">
-              <div className="neo-kicker"><span/>SOLUCIONES TECNOLÓGICAS ORTEGÓN</div>
-              <h1 id="hero-title">{t("Tu próxima gran idea.", "Your next big idea.")}<br/><em>{t("Hagámosla realidad.", "Let's make it real.")}</em></h1>
-              <p>{t("Software, automatización e inteligencia artificial para que tu negocio avance. Un aliado tecnológico que convierte tus retos en soluciones.", "Software, automation and artificial intelligence to move your business forward. A technology partner turning your challenges into solutions.")}</p>
-              <div className="neo-actions"><Link className="neo-primary" to="/cotizar">{t("Hablemos de tu proyecto", "Let's talk about your project")}<ArrowUpRight size={19}/></Link><a className="neo-secondary" href="#servicios">{t("Explorar soluciones", "Explore solutions")}<ArrowDown size={17}/></a></div>
+  return <section ref={root} className={`glass-showcase ${paused ? "glass-paused" : ""} ${motionReady ? "glass-ready" : ""}`} aria-labelledby="glass-home-title">
+    <div className="glass-shell">
+      <div className="glass-mosaic">
+        <article className="glass-tile glass-intro" data-motion-card onPointerMove={pointerGlow}>
+          <div className="glass-hero-image" aria-hidden="true"><img src={heroArt} alt="" width="1024" height="1536" loading="eager" fetchPriority="high" decoding="async"/></div>
+          <div className="glass-intro-content">
+            <p className="glass-eyebrow">SOLUCIONES TECNOLÓGICAS ORTEGÓN</p>
+            <h1 id="glass-home-title">{t("Tu próxima gran idea.", "Your next big idea.")}<br/><em>{t("Hagámosla realidad.", "Let's make it real.")}</em></h1>
+            <p className="glass-intro-description">{t("Software, automatización e inteligencia artificial para que tu negocio avance.", "Software, automation and artificial intelligence to move your business forward.")}</p>
+            <div className="glass-intro-actions">
+              <Link to="/cotizar" className="glass-primary">{t("Hablemos de tu proyecto", "Let's talk about your project")}<ArrowRight size={20}/></Link>
+              <a className="glass-secondary" href="#servicios">{t("Explorar soluciones", "Explore solutions")}<ArrowUpRight size={16}/></a>
             </div>
-            <div className="neo-intro-grid" aria-hidden="true"/>
-          </Card>
-          <Card className="neo-mascot-card">
-            <div className="neo-mascot-grid" aria-hidden="true"/>
-            <div className="neo-orbit neo-orbit-a" aria-hidden="true"/><div className="neo-orbit neo-orbit-b" aria-hidden="true"/>
-            <div className="neo-mascot-pool" aria-hidden="true"/>
-            <img src={robot} alt={t("Robot de Ortegón con una tablet", "Ortegón robot holding a tablet")} width="1000" height="1000" loading="eager" fetchPriority="high" decoding="async" className="neo-mascot"/>
-            <div className="neo-orbit-icon neo-orbit-code" aria-hidden="true"><Code2 size={24}/></div><div className="neo-orbit-icon neo-orbit-bot" aria-hidden="true"><Bot size={25}/></div>
-            <div className="neo-mascot-caption"><span>{t("Ingeniería + inteligencia artificial", "Engineering + artificial intelligence")}</span><strong>{t("Tecnología a tu medida", "Technology built for you")}</strong></div>
-            <button className="neo-motion" type="button" onClick={()=>setPaused(value=>!value)} aria-label={paused?t("Reanudar animaciones","Resume animations"):t("Pausar animaciones","Pause animations")} aria-pressed={paused}>{paused ? <Play size={17}/> : <Pause size={17}/>}</button>
-          </Card>
-        </div>
-      </section>
-      <section id="servicios" className="neo-section" aria-labelledby="neo-services-title">
-        <div className="neo-section-heading"><h2 id="neo-services-title">{t("Soluciones para crecer.", "Solutions for growth.")}</h2><p>{t("Elige un punto de partida. Definimos contigo el alcance antes de comenzar.", "Choose a starting point. We'll define the scope together before work begins.")}</p></div>
-        <div className="neo-service-grid">
-          {services.map((item, index) => {
-            const Icon = serviceIcons[index], Visual = visuals[index];
-            return <Card key={item.path} className={`neo-service neo-service-${index}`}>
-              <Visual/>
-              <div className="neo-service-copy">
-                <span className="neo-icon"><Icon size={20}/></span>
-                <h3>{en?item.en:item.es}</h3>
-                <p>{en?item.descriptionEn:item.description}</p>
-                <div className="neo-service-bottom"><strong>{en?item.priceEn:item.price}</strong><Link className="neo-link" to={item.path}>{t("Conocer servicio", "Explore service")}<ArrowUpRight size={18}/></Link></div>
-              </div>
-            </Card>;
-          })}
-        </div>
-      </section>
-      <section id="products" className="neo-section neo-products" aria-labelledby="neo-products-title">
-        <div className="neo-section-heading"><h2 id="neo-products-title">{t("Un ecosistema que trabaja contigo.", "An ecosystem that works with you.")}</h2><p>{t("Conoce nuestras soluciones de gestión, presencia digital y atención inteligente.", "Explore our sales management, digital presence and intelligent support solutions.")}</p></div>
-        <div className="neo-product-grid">
-          {products.map((product,index) => {
-            const visual=PRODUCTS.find(item=>item.key===product.key);
-            return <Card key={product.key} className={`neo-product neo-product-${index}`}>
-              <div className="neo-product-media"><img src={visual.image} alt="" width={visual.width} height={visual.height} loading="lazy" decoding="async"/></div>
-              <div className="neo-product-copy"><h3>{en?product.en:product.es}</h3><p>{en?product.descriptionEn:product.description}</p><div className="neo-product-actions"><Link className="neo-link" to={product.path}>{t("Descubrir producto","Discover product")}<ArrowUpRight size={18}/></Link><Link className="neo-product-quote" to={quoteHref(product.service)}>{t("Cotizar","Request a quote")}</Link></div></div>
-            </Card>;
-          })}
-        </div>
-      </section>
+          </div>
+          <button className="glass-motion" onClick={()=>setPaused(value=>!value)} type="button" aria-label={paused?t("Reanudar animaciones","Resume animations"):t("Pausar animaciones","Pause animations")} aria-pressed={paused}>{paused?<Play size={16}/>:<Pause size={16}/>}</button>
+        </article>
+
+        <Tile area="ai" id="servicios" title={t("Inteligencia artificial","Artificial intelligence")} summary={t("Asistentes inteligentes para tu empresa.","Intelligent assistants for your business.")} to={automation.path} dark>
+          <Scene src={aiArt} eager className="glass-ai-scene"/>
+          <AiVisual/>
+        </Tile>
+
+        <Tile area="development" title={t("Desarrollo web","Web development")} summary={t("Sitios, tiendas y experiencias digitales.","Websites, stores and digital experiences.")} to={web.path} foot={en?web.priceEn:web.price}>
+          <Scene src={websiteArt}/>
+          <MousePointer2 className="glass-mouse" size={22} aria-hidden="true"/>
+        </Tile>
+
+        <Tile area="crm" id="products" title="ORTCRM" summary={t("Gestión comercial y contactos.","Sales management and contacts.")} to={crm.path}>
+          <Scene src={crmArt}/>
+        </Tile>
+
+        <Tile area="automation" title={t("Automatización","Automation")} summary={t("Conectamos tus procesos y herramientas.","Connect your processes and tools.")} to={automation.path} dark>
+          <Scene src={workflowArt} className="glass-flow-scene"/>
+          <span className="glass-flow-light" aria-hidden="true"/>
+        </Tile>
+
+        <Tile area="desk" title="ORTDESK AI" summary={t("Asistentes para web y WhatsApp.","Web and WhatsApp assistants.")} to={desk.path}><DeskVisual/></Tile>
+
+        <Tile area="web" title="ORTWEB" summary={t("Tu presencia digital.","Your digital presence.")} to={site.path}><Scene src={ortwebArt} className="glass-ortweb-scene"/></Tile>
+
+        <article className="glass-tile glass-quote" data-motion-card onPointerMove={pointerGlow}>
+          <div className="glass-quote-sculpture" aria-hidden="true"><i/><i/><i/></div>
+          <Link className="glass-quote-link" to="/cotizar">
+            <h2>{t("Cotiza tu proyecto","Request a quote")}</h2>
+            <span className="glass-quote-arrow"><ArrowRight size={25}/></span>
+          </Link>
+        </article>
+      </div>
+      <div className="glass-after">
+        <Link to={agency.path} className="glass-agency"><Layers3 size={19}/><span>{t("Desarrollo de marca blanca para agencias","White-label development for agencies")}</span><ArrowUpRight size={17}/></Link>
+        <Link to="/contacto" className="glass-after-contact">{t("Contacta con nosotros","Contact us")}<ArrowUpRight size={17}/></Link>
+      </div>
     </div>
-  </div>;
+  </section>;
 }
