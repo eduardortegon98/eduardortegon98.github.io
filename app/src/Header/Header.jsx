@@ -4,7 +4,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Localized, LanguageSwitch, useLanguage } from "../i18n/Language";
 const Logo="/sto-logo.webp";
 import "./Header.css";
-const navItems = [{ label: "Servicios", href: "/#servicios" }, { label: "Contacto", href: "/contacto" }, { label: "Login", href: "/login" }];
+const navItems = [{ label: "Servicios", href: "/#servicios" }, { label: "Productos", href: "/#products" }, { label: "Contacto", href: "/contacto" }, { label: "Login", href: "/login" }];
 export default function Header() {
   const { pathname } = useLocation();
   const { language } = useLanguage();

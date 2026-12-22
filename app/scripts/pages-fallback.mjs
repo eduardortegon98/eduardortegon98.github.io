@@ -16,7 +16,7 @@ function routeCss(path){
   if(key)visit(key);
   return [...styles].filter(css=>!shell.includes("/"+css)).map(css=>`<link rel="stylesheet" href="/${css}">`).join("\n");
 }
-const hero=(await readdir(join(dist,"assets"))).find(f=>f.startsWith("ortegon-robot-hero-")&&f.endsWith(".webp"));
+const hero=(await readdir(join(dist,"assets"))).find(f=>f.startsWith("glass-hero-")&&f.endsWith(".webp"));
 function page(path, markup=null){
   const meta=getMetadata(path);
   const extra=[

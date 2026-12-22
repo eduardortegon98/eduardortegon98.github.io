@@ -23,8 +23,15 @@ test("sitemap excludes private routes, 404 and portal shells are noindex",async(
   for(const path of ["404.html","login/index.html","panel/finanzas/index.html"]){const html=await read(path);assert.match(html,/noindex,follow/);assert.ok(!html.includes('data-prerendered="true"'));}
 });
 test("brand and catalog images are compact",async()=>{
-  for(const path of ["public/sto-logo.webp","public/sto-social.webp","src/assets/crm_bot.webp","src/assets/web_bot.webp","src/assets/ortdesk-bot.webp"]){
+  for(const path of ["public/sto-logo.webp","public/sto-social.webp","src/assets/crm_bot.webp","src/assets/web_bot.webp","src/assets/ortdesk-bot.webp","src/assets/glass-hero.webp","src/assets/glass-ai.webp","src/assets/glass-development.webp","src/assets/glass-crm.webp","src/assets/glass-automation.webp","src/assets/glass-ortweb.webp"]){
     const size=(await stat(new URL("../"+path,import.meta.url))).size;
     assert.ok(size<125000,path+" exceeds image budget");
   }
+});
+
+test("the glass homepage exposes its service and product routes in server HTML and preloads the hero scene",async()=>{
+ const html=await read("index.html");
+ assert.match(html,/class="glass-mosaic"/);
+ for(const p of ["/servicios/desarrollo-web","/servicios/automatizacion-ia","/servicios/marca-blanca","/productos/ortcrm","/productos/ortweb","/productos/ortdesk","/cotizar"])assert.ok(html.includes('href="'+p+'"'),p);
+ assert.match(html,/<link rel="preload" as="image" href="\/assets\/glass-hero-[^"]+\.webp" fetchpriority="high">/);
 });
