@@ -14,7 +14,8 @@ export const products = [
 ];
 export const marketingPages = [...services, ...products];
 export function normalizePath(path) { return path.replace(/\/+$/, "") || "/"; }
-export function quoteHref(service) { return "/cotizar?servicio=" + encodeURIComponent(service); }
+export function canonicalUrl(path) { const normalized=normalizePath(path); return SITE+(normalized==="/"?"/":normalized+"/"); }
+export function quoteHref(service) { return "/cotizar/?servicio=" + encodeURIComponent(service); }
 export const publicRoutes = ["/", "/contacto", "/cotizar", ...marketingPages.map(p=>p.path)];
 export function getMetadata(path) {
   path = normalizePath(path);
