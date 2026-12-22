@@ -54,6 +54,6 @@ export function Localized({ as: Element = "span", children, translate: enabled, 
 export function LanguageSwitch() {
   const { language, setLanguage } = useLanguage();
   return <div className="language-switch" role="group" aria-label={language === "es" ? "Idioma de la página" : "Page language"}>
-    {[["es", "ES", "Español"], ["en", "EN", "English"]].map(([value, label, title]) => <button key={value} type="button" lang={value} title={title} aria-label={title} aria-pressed={language === value} onClick={() => setLanguage(value)}>{label}</button>)}
+    {[["es", "ES", "Español"], ["en", "EN", "English"]].map(([value, label, title]) => <button key={value} type="button" lang={value} title={title} aria-label={label+" — "+title} aria-pressed={language === value} onClick={() => setLanguage(value)}>{label}</button>)}
   </div>;
 }

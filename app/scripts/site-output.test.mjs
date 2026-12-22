@@ -35,3 +35,12 @@ test("the glass homepage exposes its service and product routes in server HTML a
  for(const p of ["/servicios/desarrollo-web","/servicios/automatizacion-ia","/servicios/marca-blanca","/productos/ortcrm","/productos/ortweb","/productos/ortdesk","/cotizar"])assert.ok(html.includes('href="'+p+'"'),p);
  assert.match(html,/<link rel="preload" as="image" href="\/assets\/glass-hero-[^"]+\.webp" fetchpriority="high">/);
 });
+
+test("the homepage keeps its main mosaic and avoids duplicated editorial sections",async()=>{
+ const html=await read("index.html");
+ assert.doesNotMatch(html,/id="(?:stack|projects)"/);
+ assert.match(html,/id="equipo"/);
+ assert.match(html,/<footer\b/);
+ assert.match(html,/data-core-mode="static"/);
+ assert.doesNotMatch(html,/<canvas\b/);
+});

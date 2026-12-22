@@ -5,7 +5,7 @@ import { useLanguage } from "../i18n/Language";
 import { products, services } from "../Marketing/content.mjs";
 import robot from "../assets/ortegon-robot-hero.webp";
 import heroArt from "../assets/glass-hero.webp";
-import aiArt from "../assets/glass-ai.webp";
+import NeuralCore from "./NeuralCore";
 import websiteArt from "../assets/glass-development.webp";
 import crmArt from "../assets/glass-crm.webp";
 import workflowArt from "../assets/glass-automation.webp";
@@ -29,7 +29,7 @@ function Scene({ src, className = "", eager = false, priority = false }) {
 function Tile({ area, title, summary, to, id, dark = false, children, foot, className = "" }) {
   return <article id={id} className={`glass-tile glass-${area} ${dark ? "glass-dark" : ""} ${className}`} data-motion-card onPointerMove={pointerGlow}>
     {children}
-    <Link to={to} className="glass-tile-link" aria-label={title}>
+    <Link to={to} className="glass-tile-link">
       <div className="glass-tile-copy">
         <h2>{title}</h2>
         {summary && <p>{summary}</p>}
@@ -110,7 +110,7 @@ export default function BentoShowcase() {
         </article>
 
         <Tile area="ai" id="servicios" title={t("Inteligencia artificial","Artificial intelligence")} summary={t("Asistentes inteligentes para tu empresa.","Intelligent assistants for your business.")} to={automation.path} dark>
-          <Scene src={aiArt} eager className="glass-ai-scene"/>
+          <NeuralCore paused={paused}/>
           <AiVisual/>
         </Tile>
 

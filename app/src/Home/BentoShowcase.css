@@ -259,3 +259,23 @@
 @supports(content-visibility:auto){
  .glass-development,.glass-crm,.glass-automation,.glass-desk,.glass-web,.glass-quote{content-visibility:auto}
 }
+
+/* Real-time neural core. The original artwork remains the first paint and fallback. */
+.glass-core-stage{position:absolute;inset:0 0 0 43%;z-index:1;opacity:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 58% 52%,#1b6641 0,#103f2e 57%,transparent 85%);transition:opacity .5s var(--glass-ease)}
+.glass-core-stage.glass-core-live{opacity:1}
+.glass-ai:has(.glass-core-live) .glass-ai-scene img{visibility:hidden}
+.glass-core-stage canvas{display:block;max-width:100%;max-height:100%}
+.glass-core-toggle{position:absolute;bottom:14px;right:15px;z-index:6;display:inline-flex;align-items:center;gap:6px;background:#173f2df2;color:#d7ffb5;border:1px solid #83bf83;border-radius:999px;font-size:10px;font-weight:750;letter-spacing:.03em;padding:8px 11px;min-height:32px;cursor:pointer;transition:background .2s,color .2s}
+.glass-core-toggle[aria-pressed=true]{background:#c5ff67;border-color:#c5ff67;color:#173b22}
+.glass-core-toggle:focus-visible{outline:2px solid #dcffae!important;outline-offset:2px!important}
+@media(max-width:600px){.glass-core-stage{left:42%}.glass-core-toggle{bottom:12px;right:12px}.glass-core-stage{background:radial-gradient(ellipse at 62% 50%,#17633d,#103f2e 70%,transparent 95%)}}
+@media(prefers-reduced-motion:reduce){.glass-core-stage,.glass-core-toggle{transition:none}}
+
+/* Personal contact remains available without another large editorial stage. */
+.bento-home .sto-founder{padding:34px 24px 32px;border-top:1px solid #dfe9da;background:#f4f7f1}
+.bento-home .sto-founder-grid{max-width:1472px;gap:22px;align-items:center}
+.bento-home .sto-founder-grid h2{font-size:clamp(23px,2.5vw,34px);margin:0 0 12px}
+.bento-home .sto-founder-grid p{line-height:1.5;margin:4px 0;font-size:14px}
+.bento-home .sto-founder-grid h3{font-size:16px;margin:0 0 5px}
+.bento-home .sto-founder-grid .editorial-link{display:inline-flex;margin:0 16px 0 0}
+@media(max-width:600px){.bento-home .sto-founder{padding:24px 20px}.bento-home .sto-founder-grid{gap:18px}}
