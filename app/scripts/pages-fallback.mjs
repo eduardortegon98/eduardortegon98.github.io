@@ -2,7 +2,7 @@ import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render } from "../.prerender/entry-prerender.js";
-import { SITE, BRAND, publicRoutes, getMetadata } from "../src/Marketing/content.mjs";
+import { SITE, BRAND, publicRoutes, getMetadata, canonicalUrl } from "../src/Marketing/content.mjs";
 
 const dist = fileURLToPath(new URL("../dist/",import.meta.url));
 const shell=await readFile(join(dist,"index.html"),"utf8");
@@ -24,12 +24,12 @@ function page(path, markup=null){
     `<meta property="og:title" content="${safe(meta.title)}">`,
     `<meta property="og:description" content="${safe(meta.description)}">`,
     '<meta property="og:type" content="website">',
-    `<meta property="og:url" content="${SITE+path}">`,
+    `<meta property="og:url" content="${canonicalUrl(path)}">`,
     `<meta property="og:site_name" content="${BRAND}">`,
     `<meta property="og:image" content="${SITE}/sto-social.webp">`,
     '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
     '<meta name="twitter:card" content="summary_large_image">',
-    meta.index?`<link rel="canonical" href="${SITE+path}">`:"",
+    meta.index?`<link rel="canonical" href="${canonicalUrl(path)}">`:"",
     path==="/"&&hero?`<link rel="preload" as="image" href="/assets/${hero}" fetchpriority="high">`:"",
     routeCss(path)
   ].join("\n");
@@ -46,6 +46,6 @@ for(const path of publicRoutes){
 for(const path of privateRoutes){const dir=join(dist,path);await mkdir(dir,{recursive:true});await writeFile(join(dir,"index.html"),page(path));}
 await writeFile(join(dist,"404.html"),page("/404"));
 await writeFile(join(dist,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: "+SITE+"/sitemap.xml\n");
-await writeFile(join(dist,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+publicRoutes.map(p=>"<url><loc>"+SITE+p+"</loc></url>").join("\n")+"\n</urlset>\n");
+await writeFile(join(dist,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+publicRoutes.map(p=>"<url><loc>"+canonicalUrl(p)+"</loc></url>").join("\n")+"\n</urlset>\n");
 await rm(join(dist,".vite"),{recursive:true,force:true});
 console.log("Prerendered",publicRoutes.length,"public pages and created",privateRoutes.length,"private route shells.");
