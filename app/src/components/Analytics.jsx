@@ -4,20 +4,23 @@ import { useLocation } from "react-router-dom";
 import { useLanguage } from "../i18n/Language";
 import { analyticsConfigured, consentKey, readAnalyticsConsent, trackPageView } from "../lib/analytics";
 import "./Analytics.css";
+import { publicRoutes, normalizePath } from "../Marketing/content.mjs";
 
 export default function Analytics() {
   const { pathname, search } = useLocation();
   const { language } = useLanguage();
-  const [consent, setConsent] = useState(readAnalyticsConsent);
+  const [consent, setConsent] = useState(null);
+  const [ready,setReady]=useState(false);
+  useEffect(()=>{setConsent(readAnalyticsConsent());setReady(true)},[]);
   const [editing, setEditing] = useState(false);
-  const publicPage = ["/", "/contacto", "/cotizar"].includes(pathname);
+  const publicPage = publicRoutes.includes(normalizePath(pathname));
   const en = language === "en";
-  useEffect(() => { trackPageView(); }, [pathname, search, consent]);
+  useEffect(() => { if(ready) trackPageView(); }, [pathname, search, consent, ready]);
   function choose(value) {
     try { localStorage.setItem(consentKey, value); } catch { /* Without storage, tracking stays disabled. */ }
     setConsent(value); setEditing(false);
   }
-  if (!analyticsConfigured || !publicPage) return null;
+  if (!ready || !analyticsConfigured || !publicPage) return null;
   if (consent && !editing) return <button className="analytics-preferences compact-action" aria-label={en ? "Cookie preferences" : "Preferencias de cookies"} title={en ? "Cookie preferences" : "Preferencias de cookies"} onClick={() => setEditing(true)}><Cookie size={17} aria-hidden="true"/></button>;
   return <section className="analytics-consent" aria-label={en ? "Analytics preferences" : "Preferencias de analítica"}>
     <div><strong>{en ? "Help us improve this website" : "Ayúdanos a mejorar esta web"}</strong>

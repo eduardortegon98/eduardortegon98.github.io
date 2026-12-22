@@ -1,7 +1,8 @@
 const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim();
 export const analyticsConfigured = /^G-[A-Z0-9]+$/.test(measurementId || "");
 export const consentKey = "ortegon-analytics-consent";
-const publicPages = new Set(["/", "/contacto", "/cotizar"]);
+import { publicRoutes, normalizePath } from "../Marketing/content.mjs";
+const publicPages = new Set(publicRoutes);
 let initialized = false;
 let lastPage = null;
 
@@ -10,7 +11,7 @@ export function readAnalyticsConsent() {
 }
 
 function allowed() {
-  return analyticsConfigured && readAnalyticsConsent() === "accepted" && publicPages.has(location.pathname);
+  return analyticsConfigured && readAnalyticsConsent() === "accepted" && publicPages.has(normalizePath(location.pathname));
 }
 
 function initialize() {

@@ -25,8 +25,10 @@ export function translate(text, language) {
   return text;
 }
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(() => { try { return localStorage.getItem("ortegon-language") === "en" ? "en" : "es"; } catch { return "es"; } });
-  useEffect(() => { document.documentElement.lang = language; try { localStorage.setItem("ortegon-language", language); } catch { /* Preference works without storage. */ } }, [language]);
+  const [language, setLanguage] = useState("es");
+  const [ready, setReady] = useState(false);
+  useEffect(() => { try { if (localStorage.getItem("ortegon-language") === "en") setLanguage("en"); } catch { /* no storage */ } setReady(true); }, []);
+  useEffect(() => { document.documentElement.lang = language; if (!ready) return; try { localStorage.setItem("ortegon-language", language); } catch { /* Preference works without storage. */ } }, [language, ready]);
   return <LanguageContext.Provider value={{ language, setLanguage }}>{children}</LanguageContext.Provider>;
 }
 export function useLanguage() { return useContext(LanguageContext); }

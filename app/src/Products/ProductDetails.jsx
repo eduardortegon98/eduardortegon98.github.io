@@ -1,5 +1,6 @@
 import { Localized } from "../i18n/Language";
-import React from "react";
+import { Link } from "react-router-dom";
+import { quoteHref } from "../Marketing/content.mjs";
 import ProductFeatures from "./ProductFeatures";
 
 const ProductDetails = ({ product }) => {
@@ -52,7 +53,7 @@ const ProductDetails = ({ product }) => {
       {/* Botones */}
       <Localized as="div" className="mt-10 flex flex-col gap-4 sm:flex-row">
         {/* CTA principal */}
-        <Localized as="button"
+        <Localized as={Link} to={quoteHref(product.service)}
           className="
             inline-flex items-center justify-center
             rounded-2xl
@@ -65,11 +66,11 @@ const ProductDetails = ({ product }) => {
             hover:bg-[var(--color-primary-hover)]
           "
         >
-          Solicitar demo
+          Solicitar información
         </Localized>
 
         {/* CTA secundario */}
-        <Localized as="button"
+        <Localized as={Link} to={"/productos/"+product.key}
           className="
             inline-flex items-center justify-center
             rounded-2xl
@@ -83,7 +84,7 @@ const ProductDetails = ({ product }) => {
             hover:bg-[var(--color-primary)]/20
           "
         >
-          Ver producto
+          Conocer producto
         </Localized>
       </Localized>
     </Localized>

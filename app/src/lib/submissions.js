@@ -1,4 +1,3 @@
-import { requireSupabase } from "./supabase";
 
 export function databaseErrorMessage(error, fallback) {
   if (error?.code === "PGRST202" || error?.code === "PGRST205") {
@@ -8,6 +7,7 @@ export function databaseErrorMessage(error, fallback) {
 }
 
 export async function submitForm(kind, payload) {
+  const { requireSupabase } = await import("./supabase");
   const client = requireSupabase();
   const { error } = await client.rpc("submit_" + kind, payload);
   if (error) {

@@ -1,9 +1,5 @@
-import PortalLoading from "../Portal/PortalLoading";
 import { Localized } from "../i18n/Language";
-import React, { useEffect, useState } from "react";
 import { MessageSquareQuote, Star } from "lucide-react";
-import { databaseErrorMessage } from "../lib/submissions";
-import { requireSupabase } from "../lib/supabase";
 
 const FeedbackCard = ({ item }) => {
   return (
@@ -32,61 +28,6 @@ const FeedbackCard = ({ item }) => {
   );
 };
 
-const FeedbackList = () => {
-  const [feedbackList, setFeedbackList] = useState([]);
-  const [loadError, setLoadError] = useState("");
-  const [loadingFeedback, setLoadingFeedback] = useState(true);
-
-  useEffect(() => {
-    let ignore = false;
-
-    async function fetchApprovedFeedback() {
-      try {
-        const { data, error } = await requireSupabase().rpc("list_approved_feedback");
-
-        if (ignore) return;
-        if (error) throw error;
-
-        setFeedbackList(data || []);
-      } catch (error) {
-        if (!ignore) {
-          console.error("Error loading feedback", { code: error.code });
-          setLoadError(databaseErrorMessage(error, "No pudimos cargar los testimonios. Inténtalo nuevamente más tarde."));
-          setFeedbackList([]);
-        }
-      } finally {
-        if (!ignore) setLoadingFeedback(false);
-      }
-    }
-
-    fetchApprovedFeedback();
-
-    return () => {
-      ignore = true;
-    };
-  }, []);
-
-  if (loadingFeedback) return <PortalLoading compact/>;
-
-  if (loadError) return <Localized as="p" role="alert" className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-[var(--color-text-muted)]">{loadError}</Localized>;
-
-  if (feedbackList.length === 0) {
-    return (
-      <Localized as="div" className="grid gap-6">
-        <Localized as="div" className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl p-6 text-[var(--color-text-muted)]">
-          Aún no hay testimonios aprobados.
-        </Localized>
-      </Localized>
-    );
-  }
-
-  return (
-    <Localized as="div" className="grid gap-6">
-      {feedbackList.map((item) => (
-        <FeedbackCard key={item.id} item={item} />
-      ))}
-    </Localized>
-  );
-};
-
-export default FeedbackList;
+export default function FeedbackList({items}) {
+  return <div className="grid gap-6">{items.map(item=><FeedbackCard key={item.id} item={item}/>)}</div>;
+}

@@ -31,8 +31,10 @@ export function InquirySection({ number, title, description, children, hidden = 
 export function InquiryField({ id, label, optional = false, hint, wide = false, children }) {
   return <Localized as="div" className={`inquiry-field ${wide ? "inquiry-field--wide" : ""}`}><Localized as="label" htmlFor={id}>{label}{optional && <Localized as="span">Opcional</Localized>}</Localized>{hint ? cloneElement(children, { "aria-describedby": `${id}-hint` }) : children}{hint && <Localized as="p" id={`${id}-hint`} className="inquiry-hint">{hint}</Localized>}</Localized>;
 }
-export function InquirySelect({ id, name, options, placeholder }) {
-  return <Localized as="div" className="inquiry-select"><Localized as="select" id={id} name={name} required defaultValue=""><Localized as="option" value="" disabled>{placeholder}</Localized>{options.map(value => <Localized as="option" key={value} value={value}>{value}</Localized>)}</Localized><ChevronDown size={16} aria-hidden="true" /></Localized>;
+export function InquirySelect({ id, name, options, placeholder, defaultValue = "" }) {
+  const select = useRef(null);
+  useEffect(() => { if(defaultValue && options.includes(defaultValue) && select.current?.value === "") select.current.value=defaultValue; }, [defaultValue,options]);
+  return <Localized as="div" className="inquiry-select"><Localized as="select" ref={select} id={id} name={name} required defaultValue={defaultValue}><Localized as="option" value="" disabled>{placeholder}</Localized>{options.map(value => <Localized as="option" key={value} value={value}>{value}</Localized>)}</Localized><ChevronDown size={16} aria-hidden="true" /></Localized>;
 }
 export function InquiryNote({ children }) {
   return <Localized as="p" className="inquiry-note"><Check size={15} aria-hidden="true" />{children}</Localized>;

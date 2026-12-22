@@ -447,7 +447,7 @@ const Walkie = () => {
       >
         <Localized as="span" className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-bg-secondary)]">
           <Localized as="span" className="absolute -inset-2 rounded-full bg-[var(--color-bg-secondary)] opacity-0 transition group-hover:opacity-100" />
-          <img src={robotAvatar} alt="" loading="lazy" decoding="async" />
+          <img src={robotAvatar} alt="" width="1000" height="1000" loading="lazy" decoding="async" />
         </Localized>
       </Localized>
 

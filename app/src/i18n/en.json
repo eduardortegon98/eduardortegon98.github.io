@@ -394,5 +394,10 @@
   "Cerrar detalle": "Close details",
   "Mensaje": "Message",
   "Volver al dashboard": "Back to dashboard",
-  "No pudimos cargar los registros. Revisa la conexión y la instalación del portal en Supabase.": "We could not load the records. Check the connection and portal installation in Supabase."
+  "No pudimos cargar los registros. Revisa la conexión y la instalación del portal en Supabase.": "We could not load the records. Check the connection and portal installation in Supabase.",
+  "Servicios": "Services",
+  "Solicitar información": "Request information",
+  "Conocer producto": "Explore product",
+  "Automatiza consultas con asistentes inteligentes adaptados a tu negocio.": "Automate enquiries with intelligent assistants tailored to your business.",
+  "Comparte tu experiencia": "Share your experience"
 }

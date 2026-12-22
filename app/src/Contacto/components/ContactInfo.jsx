@@ -1,7 +1,8 @@
+import { EMAIL } from "../../Marketing/content.mjs";
 import { Localized } from "../../i18n/Language";
 import { Mail, Phone, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
 const channels = [
-  { Icon: Mail, label: "Correo electrónico", value: "eduardortegon2398@gmail.com", href: "mailto:eduardortegon2398@gmail.com" },
+  { Icon: Mail, label: "Correo electrónico", value: EMAIL, href: "mailto:"+EMAIL },
   { Icon: Phone, label: "Teléfono", value: "+57 333 725 5586", href: "tel:+573337255586" },
   { Icon: MapPin, label: "Desde Colombia", value: "Bogotá · Conectados con tu negocio" },
 ];

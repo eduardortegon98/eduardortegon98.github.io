@@ -51,7 +51,7 @@ jobs:
         run: |
           test -s dist/index.html
           test -s dist/404.html
-          cmp dist/index.html dist/404.html
+          node --test scripts/site-output.test.mjs
           test -d dist/assets
       - name: Validate production configuration
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
