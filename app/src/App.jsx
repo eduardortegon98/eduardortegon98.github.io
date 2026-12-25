@@ -13,6 +13,7 @@ const PortalLayout = lazy(() => import("./Portal/PortalLayout.jsx"));
 const PortalHome = lazy(() => import("./Portal/PortalHome.jsx"));
 const Account = lazy(() => import("./Portal/Account.jsx"));
 const AnalyticsDashboard = lazy(() => import("./Analytics/AnalyticsDashboard.jsx"));
+const OrtCareer = lazy(() => import("./Career/OrtCareer.jsx"));
 const FinanceDashboard = lazy(() => import("./Finance/FinanceDashboard.jsx"));
 const CommercialPortal = lazy(() => import("./CRM/CommercialPortal.jsx"));
 const Assignments = lazy(() => import("./Portal/Assignments.jsx"));
@@ -39,6 +40,7 @@ function App() {
           <Route path="analitica" element={<AnalyticsDashboard />} />
           {portalModules.map(module=><Route key={module.id} path={module.path.replace('/panel/','')} element={<ModuleRoute id={module.id}/>}/>)}
           <Route path="finanzas" element={<FinanceDashboard />} />
+          <Route path="trabajo" element={<OrtCareer />} />
           <Route path="comercial" element={<CommercialPortal />} />
           <Route path="prospeccion" element={<Navigate to="/panel/mensajes?vista=prospectos" replace />} />
           <Route path="asignaciones" element={<Assignments />} />
