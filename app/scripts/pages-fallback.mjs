@@ -8,7 +8,7 @@ const dist = fileURLToPath(new URL("../dist/",import.meta.url));
 const shell=await readFile(join(dist,"index.html"),"utf8");
 const manifest=JSON.parse(await readFile(join(dist,".vite","manifest.json"),"utf8"));
 const safe=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const privateRoutes=["/login","/panel","/panel/cuenta","/panel/analitica","/panel/finanzas","/panel/comercial","/panel/prospeccion","/panel/asignaciones","/panel/mensajes","/panel/arturito","/panel/ortdesk-ai","/panel/websites"];
+const privateRoutes=["/login","/panel","/panel/cuenta","/panel/analitica","/panel/finanzas","/panel/trabajo","/panel/comercial","/panel/prospeccion","/panel/asignaciones","/panel/mensajes","/panel/arturito","/panel/ortdesk-ai","/panel/websites"];
 function routeCss(path){
   const key=path==="/contacto"?"src/Contacto/Contacto.jsx":path==="/cotizar"?"src/Cotizar/Cotizar.jsx":null;
   const seen=new Set(),styles=new Set();
